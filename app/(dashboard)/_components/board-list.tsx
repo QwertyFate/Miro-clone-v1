@@ -3,6 +3,7 @@
 import { useQuery } from "convex/react";
 
 import { api } from "@/convex/_generated/api";
+import { useUserProfile } from "@/providers/user-profile-provider";
 
 import { BoardCard } from "./board-card";
 import { EmptySearch } from "./empty-search";
@@ -22,8 +23,10 @@ export const BoardList = ({
   orgId,
   query,
 }: BoardListProps) => {
+  const { profile } = useUserProfile();
   const data = useQuery(api.boards.get, { 
     orgId,
+    userId: profile?.id || "",
     ...query,
   });
 

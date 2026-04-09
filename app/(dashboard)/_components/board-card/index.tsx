@@ -3,7 +3,6 @@
 import { toast } from "sonner";
 import Link from "next/link";
 import Image from "next/image";
-import { useAuth } from "@clerk/nextjs";
 import { MoreHorizontal } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
 
@@ -11,6 +10,7 @@ import { api } from "@/convex/_generated/api";
 import { Actions } from "@/components/actions";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useApiMutation } from "@/hooks/use-api-mutation";
+import { useUserProfile } from "@/providers/user-profile-provider";
 
 import { Footer } from "./footer";
 import { Overlay } from "./overlay";
@@ -36,9 +36,8 @@ export const BoardCard = ({
   orgId,
   isFavorite,
 }: BoardCardProps) => {
-  const { userId } = useAuth();
-
-  const authorLabel = userId === authorId ? "You" : authorName;
+  const { profile } = useUserProfile();
+  const authorLabel = profile?.id === authorId ? "You" : authorName;
   const createdAtLabel = formatDistanceToNow(createdAt, {
     addSuffix: true,
   });
@@ -54,10 +53,10 @@ export const BoardCard = ({
 
   const toggleFavorite = () => {
     if (isFavorite) {
-      onUnfavorite({ id })
+      onUnfavorite({ id, userId: profile?.id || "" })
         .catch(() => toast.error("Failed to unfavorite"))
     } else {
-      onFavorite({ id, orgId })
+      onFavorite({ id, orgId, userId: profile?.id || "" })
         .catch(() => toast.error("Failed to favorite"))
     }
   };

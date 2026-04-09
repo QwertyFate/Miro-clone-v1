@@ -32,7 +32,7 @@ export const SelectionBox = memo(({
   return (
     <>
       <rect
-        className="fill-transparent stroke-blue-500 stroke-1 pointer-events-none"
+        className="fill-transparent stroke-purple-500 stroke-1 pointer-events-none"
         style={{
           transform: `translate(${bounds.x}px, ${bounds.y}px)`,
         }}
@@ -44,7 +44,7 @@ export const SelectionBox = memo(({
       {isShowingHandles && (
         <>
           <rect
-            className="fill-white stroke-1 stroke-blue-500"
+            className="fill-white stroke-1 stroke-purple-500"
             x={0}
             y={0}
             style={{
@@ -64,7 +64,7 @@ export const SelectionBox = memo(({
             }}
           />
           <rect
-            className="fill-white stroke-1 stroke-blue-500"
+            className="fill-white stroke-1 stroke-purple-500"
             x={0}
             y={0}
             style={{
@@ -84,7 +84,7 @@ export const SelectionBox = memo(({
             }}
           />
           <rect
-            className="fill-white stroke-1 stroke-blue-500"
+            className="fill-white stroke-1 stroke-purple-500"
             x={0}
             y={0}
             style={{
@@ -103,7 +103,7 @@ export const SelectionBox = memo(({
             }}
           />
           <rect
-            className="fill-white stroke-1 stroke-blue-500"
+            className="fill-white stroke-1 stroke-purple-500"
             x={0}
             y={0}
             style={{
@@ -122,7 +122,7 @@ export const SelectionBox = memo(({
             }}
           />
           <rect
-            className="fill-white stroke-1 stroke-blue-500"
+            className="fill-white stroke-1 stroke-purple-500"
             x={0}
             y={0}
             style={{
@@ -141,7 +141,7 @@ export const SelectionBox = memo(({
             }}
           />
           <rect
-            className="fill-white stroke-1 stroke-blue-500"
+            className="fill-white stroke-1 stroke-purple-500"
             x={0}
             y={0}
             style={{
@@ -160,7 +160,7 @@ export const SelectionBox = memo(({
             }}
           />
           <rect
-            className="fill-white stroke-1 stroke-blue-500"
+            className="fill-white stroke-1 stroke-purple-500"
             x={0}
             y={0}
             style={{
@@ -179,7 +179,7 @@ export const SelectionBox = memo(({
             }}
           />
           <rect
-            className="fill-white stroke-1 stroke-blue-500"
+            className="fill-white stroke-1 stroke-purple-500"
             x={0}
             y={0}
             style={{

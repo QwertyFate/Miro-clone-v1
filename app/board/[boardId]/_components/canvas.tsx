@@ -42,6 +42,7 @@ import { LayerPreview } from "./layer-preview";
 import { SelectionBox } from "./selection-box";
 import { SelectionTools } from "./selection-tools";
 import { CursorsPresence } from "./cursors-presence";
+import { ChatPanel } from "./chat-panel";
 
 const MAX_LAYERS = 100;
 
@@ -466,6 +467,7 @@ export const Canvas = ({
         camera={camera}
         setLastUsedColor={setLastUsedColor}
       />
+      <ChatPanel boardId={boardId} />
       <svg
         className="h-[100vh] w-[100vw]"
         onWheel={onWheel}
@@ -492,7 +494,7 @@ export const Canvas = ({
           />
           {canvasState.mode === CanvasMode.SelectionNet && canvasState.current != null && (
             <rect
-              className="fill-blue-500/5 stroke-blue-500 stroke-1"
+              className="fill-purple-500/5 stroke-purple-500 stroke-1"
               x={Math.min(canvasState.origin.x, canvasState.current.x)}
               y={Math.min(canvasState.origin.y, canvasState.current.y)}
               width={Math.abs(canvasState.origin.x - canvasState.current.x)}

@@ -3,23 +3,26 @@
 import Image from "next/image";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
-import { useOrganization } from "@clerk/nextjs";
 
 import { api } from "@/convex/_generated/api";
 import { Button } from "@/components/ui/button";
 import { useApiMutation } from "@/hooks/use-api-mutation";
+import { INTERNAL_ORG_ID } from "@/lib/user-profile";
+import { useUserProfile } from "@/providers/user-profile-provider";
 
 export const EmptyBoards = () => {
   const router = useRouter();
-  const { organization } = useOrganization();
+  const { profile } = useUserProfile();
   const { mutate, pending } = useApiMutation(api.board.create);
 
   const onClick = () => {
-    if (!organization) return;
+    if (!profile) return;
 
     mutate({
-      orgId: organization.id,
-      title: "Untitled"
+      orgId: INTERNAL_ORG_ID,
+      title: "Untitled",
+      userId: profile.id,
+      userName: profile.name,
     })
       .then((id) => {
         toast.success("Board created");
@@ -40,7 +43,7 @@ export const EmptyBoards = () => {
         Create your first board!
       </h2>
       <p className="text-muted-foreground textg-sm mt-2">
-        Start by creating a board for your organization
+        Start by creating a board for your workspace
       </p>
       <div className="mt-6">
         <Button disabled={pending} onClick={onClick} size="lg">
