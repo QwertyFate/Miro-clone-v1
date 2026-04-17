@@ -4,9 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Menu } from "lucide-react";
 import { useQuery } from "convex/react";
-import { Poppins } from "next/font/google";
 
-import { cn } from "@/lib/utils";
 import { Hint } from "@/components/hint";
 import { api } from "@/convex/_generated/api";
 import { Actions } from "@/components/actions";
@@ -17,11 +15,6 @@ import { useRenameModal } from "@/store/use-rename-modal";
 interface InfoProps {
   boardId: string;
 };
-
-const font = Poppins({
-  subsets: ["latin"],
-  weight: ["600"],
-});
 
 const TabSeparator = () => {
   return (
@@ -49,16 +42,10 @@ export const Info = ({
           <Link href="/">
             <Image
               src="/logo.png"
-              alt="AlphaBoard logo"
+              alt="Board logo"
               height={40}
-              width={40}
+              width={120}
             />
-            <span className={cn(
-              "font-semibold text-xl ml-2 text-black",
-              font.className,
-            )}>
-              AlphaBoard
-            </span>
           </Link>
         </Button>
       </Hint>

@@ -2,17 +2,10 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { Poppins } from "next/font/google";
 import { LayoutDashboard, Star } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 
-import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-
-const font = Poppins({
-  subsets: ["latin"],
-  weight: ["600"],
-});
 
 export const OrgSidebar = () => {
   const searchParams = useSearchParams();
@@ -21,19 +14,14 @@ export const OrgSidebar = () => {
   return (
     <div className="hidden lg:flex flex-col space-y-6 w-[206px] pl-5 pt-5">
       <Link href="/">
-        <div className="flex items-center gap-x-2">
+        <div className="flex items-center">
           <Image
             src="/logo.png"
             alt="Logo"
-            height={60}
-            width={60}
+            height={64}
+            width={180}
+            className="w-full h-auto object-contain"
           />
-          <span className={cn(
-            "font-semibold text-2xl",
-            font.className,
-          )}>
-            AlphaBoard
-          </span>
         </div>
       </Link>
       <div className="space-y-1 w-full">
